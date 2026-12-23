@@ -98,4 +98,39 @@ backingTrack.addEventListener("change", function () {
   backingAudio.src = URL.createObjectURL(file);
   backingAudio.load();
 });
+<section id="online-music">
+  <h2>🎵 MAGIC SONG</h2>
+  <h3>অনলাইন গান শুনুন</h3>
+
+  <div>
+    <h3>বাংলা গান 🇮🇳</h3>
+    <button onclick="MagicSong.play(0)">▶ Play</button>
+  </div>
+
+  <div>
+    <h3>হিন্দি গান 🇮🇳</h3>
+    <button onclick="MagicSong.play(1)">▶ Play</button>
+  </div>
+
+  <div>
+    <h3>তামিল গান 🇮🇳</h3>
+    <button onclick="MagicSong.play(2)">▶ Play</button>
+  </div>
+
+  <hr>
+
+  <button onclick="MagicSong.pause()">⏸ Pause</button>
+  <button onclick="MagicSong.resume()">▶ Resume</button>
+  <button onclick="MagicSong.stop()">⏹ Stop</button>
+
+  <p>🔊 Volume</p>
+  <input type="range" min="0" max="1"
+    step="0.1" value="1"
+    oninput="MagicSong.setVolume(this.value)">
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
+
 
