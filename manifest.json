@@ -1,0 +1,10 @@
+{
+  "name": "MAGIC SONG",
+  "short_name": "Magic Song",
+  "description": "Listen to music, record your voice and share your songs.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#100e1d",
+  "theme_color": "#17132b",
+  "icons": []
+}

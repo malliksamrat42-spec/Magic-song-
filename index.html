@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17132b">
+  <title>MAGIC SONG</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="note">♫</span><div><b>MAGIC SONG</b><small>Your Music, Your Voice</small></div></div>
+  <button class="avatar" aria-label="Profile">👤</button>
+</header>
+<main>
+  <section class="welcome">
+    <p class="eyebrow">WELCOME TO YOUR MUSIC WORLD</p>
+    <h1>Feel the music.<br><em>Share your voice.</em></h1>
+    <p>Listen, sing along, record your voice and share your performance.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Discover songs</h2><span class="muted">Home</span></div>
+    <input id="search" class="search" type="search" placeholder="Search songs or artists…" aria-label="Search songs">
+    <div class="notice">Your music catalogue will appear here after we connect licensed music sources.</div>
+    <div class="song-row">
+      <div class="cover">♫</div><div class="song-info"><b>Demo backing track</b><small>Practice track placeholder</small></div>
+      <button class="small-btn" id="demoPlay">▶ Preview</button>
+    </div>
+    <audio id="demoAudio" preload="none"></audio>
+    <p class="hint">No copyrighted songs are bundled with this starter. Add music you own or have permission to use.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Favorite Songs</h2><span class="muted">♡ Saved</span></div>
+    <div class="empty">♡<br><b>Your favorites will live here</b><small>Save songs you love to find them quickly.</small></div>
+  </section>
+
+  <section class="section voice">
+    <div class="section-head"><h2>Voice Song</h2><span class="live">● RECORD</span></div>
+    <p>Choose a backing track, sing along and record your voice.</p>
+    <div class="mic">🎙️</div>
+    <div class="timer" id="timer">00:00</div>
+    <div class="record-actions">
+      <button class="primary" id="recordBtn">Start recording</button>
+      <button class="secondary" id="stopBtn" disabled>Stop</button>
+    </div>
+    <p class="status" id="recordStatus" role="status">Microphone access is requested when you start recording.</p>
+    <audio id="playback" controls hidden></audio>
+    <div class="record-actions" id="saveActions" hidden>
+      <button class="secondary" id="downloadBtn">⬇ Download</button>
+      <button class="secondary" id="shareBtn">↗ Share</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Community</h2><span class="muted">Coming next</span></div>
+    <div class="notice">A community feed for listening to other people’s performances will be added after secure sign-in and cloud storage are connected.</div>
+  </section>
+</main>
+<nav class="bottom-nav">
+  <a href="#home">⌂<small>Home</small></a><a href="#favorites">♡<small>Favorites</small></a><a href="#voice">🎙<small>Voice</small></a><a href="#community">◎<small>Community</small></a>
+</nav>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+</script>
+</body>
+</html>
