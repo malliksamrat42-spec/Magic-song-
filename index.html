@@ -68,3 +68,34 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
 </script>
 </body>
 </html>
+<div class="music-picker">
+  <h3>🎵 Choose Your Song</h3>
+  <p>Select music from your phone</p>
+  <input
+    type="file"
+    id="backingTrack"
+    accept="audio/*"
+  >
+  <audio
+    id="backingAudio"
+    controls
+    preload="metadata"
+    style="width:100%;margin-top:15px;"
+  ></audio>
+</div>
+const backingTrack = document.getElementById("backingTrack");
+const backingAudio = document.getElementById("backingAudio");
+
+backingTrack.addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (backingAudio.src) {
+    URL.revokeObjectURL(backingAudio.src);
+  }
+
+  backingAudio.src = URL.createObjectURL(file);
+  backingAudio.load();
+});
+
