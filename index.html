@@ -370,6 +370,191 @@ document.getElementById("search").addEventListener("input", event => {
 
 </body>
 </html>
+<section class="section" id="musicPlayer">
+  <h2>🎵 MAGIC MUSIC PLAYER</h2>
+  <p class="muted" id="trackName">Magic Melody 1</p>
+
+  <div id="musicDisc" style="
+    width:150px;height:150px;margin:25px auto;
+    border-radius:50%;
+    background:radial-gradient(circle,#f4cc70 0 12%,#49305f 13% 45%,#17132b 46% 65%,#a76bb7 66%);
+    display:flex;align-items:center;justify-content:center;
+    font-size:45px;box-shadow:0 0 30px #a76bb7;">
+    🎵
+  </div>
+
+  <div id="musicBars" style="
+    display:flex;justify-content:center;gap:7px;
+    height:45px;align-items:center;">
+    <span class="musicBar"></span>
+    <span class="musicBar"></span>
+    <span class="musicBar"></span>
+    <span class="musicBar"></span>
+    <span class="musicBar"></span>
+    <span class="musicBar"></span>
+    <span class="musicBar"></span>
+  </div>
+
+  <style>
+    .musicBar{
+      width:7px;height:8px;background:#f4cc70;
+      border-radius:8px;
+    }
+    #musicPlayer.playing .musicBar{
+      animation:dance .45s infinite alternate;
+    }
+    #musicPlayer.playing .musicBar:nth-child(2n){
+      animation-duration:.7s;
+    }
+    #musicPlayer.playing #musicDisc{
+      animation:spin 5s linear infinite;
+    }
+    @keyframes dance{
+      from{height:8px}
+      to{height:40px}
+    }
+    @keyframes spin{
+      to{transform:rotate(360deg)}
+    }
+  </style>
+
+  <div class="actions">
+    <button id="prevMusic">⏮</button>
+    <button class="primary" id="playMusic">▶ Play</button>
+    <button id="nextMusic">⏭</button>
+  </div>
+
+  <p class="muted">🔊 Volume</p>
+  <input id="musicVolume" type="range"
+    min="0" max="1" step="0.1" value="0.5"
+    style="width:100%">
+
+  <p class="status" id="musicStatus">
+    Demo music প্রস্তুত। Play চাপুন।
+  </p>
+</section>
+
+const musicPlayer = document.getElementById("musicPlayer");
+const playMusic = document.getElementById("playMusic");
+const musicStatus = document.getElementById("musicStatus");
+const trackName = document.getElementById("trackName");
+const musicVolume = document.getElementById("musicVolume");
+
+let audioContext;
+let masterGain;
+let musicTimer;
+let playing = false;
+let songIndex = 0;
+let noteIndex = 0;
+
+const melodies = [
+  {
+    name: "Magic Melody 1",
+    notes: [262,330,392,330,294,349,440,392]
+  },
+  {
+    name: "Magic Melody 2",
+    notes: [294,370,440,370,330,392,494,440]
+  },
+  {
+    name: "Magic Melody 3",
+    notes: [330,392,494,440,392,330,294,262]
+  }
+];
+
+function playNote(frequency) {
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "sine";
+  osc.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.001,audioContext.currentTime);
+  gain.gain.linearRampToValueAtTime(
+    0.16,audioContext.currentTime + 0.04
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,audioContext.currentTime + 0.35
+  );
+
+  osc.connect(gain);
+  gain.connect(masterGain);
+
+  osc.start();
+  osc.stop(audioContext.currentTime + 0.4);
+}
+
+function musicStep() {
+  const notes = melodies[songIndex].notes;
+  playNote(notes[noteIndex % notes.length]);
+  noteIndex++;
+}
+
+function startMusic() {
+  if (!audioContext) {
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    masterGain = audioContext.createGain();
+    masterGain.connect(audioContext.destination);
+  }
+
+  audioContext.resume();
+
+  if (playing) return;
+
+  playing = true;
+  musicPlayer.classList.add("playing");
+  playMusic.textContent = "⏸ Pause";
+  musicStatus.textContent = "🎵 Demo music চলছে!";
+
+  musicStep();
+  musicTimer = setInterval(musicStep, 400);
+}
+
+function pauseMusic() {
+  playing = false;
+  clearInterval(musicTimer);
+  musicPlayer.classList.remove("playing");
+  playMusic.textContent = "▶ Play";
+  musicStatus.textContent = "Music paused";
+}
+
+playMusic.addEventListener("click", () => {
+  if (playing) {
+    pauseMusic();
+  } else {
+    startMusic();
+  }
+});
+
+function changeSong(direction) {
+  pauseMusic();
+
+  songIndex = (
+    songIndex + direction + melodies.length
+  ) % melodies.length;
+
+  noteIndex = 0;
+  trackName.textContent = melodies[songIndex].name;
+  musicStatus.textContent = "নতুন Demo Music প্রস্তুত!";
+
+  startMusic();
+}
+
+document.getElementById("nextMusic")
+  .addEventListener("click", () => changeSong(1));
+
+document.getElementById("prevMusic")
+  .addEventListener("click", () => changeSong(-1));
+
+musicVolume.addEventListener("input", event => {
+  if (masterGain) {
+    masterGain.gain.value = Number(event.target.value);
+  }
+});
+
 
 
 
