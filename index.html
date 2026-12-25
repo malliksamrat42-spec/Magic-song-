@@ -3,437 +3,275 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17132b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100c27">
 <title>MAGIC SONG</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- background:#17132b;
- color:#fff;
  font-family:Arial,sans-serif;
- padding-bottom:90px;
+ background:linear-gradient(160deg,#100c27,#24104b,#090b20);
+ color:white;
+ min-height:100vh;
 }
 header{
- background:#211936;
+ padding:24px 18px;
+ text-align:center;
+ background:linear-gradient(120deg,#6b21a8,#312e81);
+ border-radius:0 0 28px 28px;
+}
+header h1{
+ margin:5px;
+ font-size:30px;
+ letter-spacing:2px;
+}
+header p{color:#e9d5ff}
+.container{padding:18px;max-width:550px;margin:auto}
+.card{
+ background:#ffffff12;
+ border:1px solid #ffffff25;
+ border-radius:22px;
  padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #39304c;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
- background:#44305e;
- color:#f4cc70;
- padding:15px;
- border-radius:15px;
- font-size:27px;
-}
-.brand b{color:#f4cc70;font-size:22px}
-.brand small{display:block;color:#aaa;margin-top:5px}
-.avatar{font-size:25px;background:#332746;border:0;border-radius:50%;padding:12px}
-main{padding:18px}
-.welcome{padding:30px 5px}
-.eyebrow{color:#f4cc70;letter-spacing:3px;font-size:12px}
-h1{font-size:38px;line-height:1.25}
-em{color:#f4cc70;font-style:normal}
-.muted{color:#aaa}
-.section{
- background:#211b32;
- border:1px solid #393047;
- border-radius:24px;
- padding:20px;
- margin:18px 0;
-}
-.section-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
-}
-h2{font-size:21px}
-.search{
- width:100%;
- padding:16px;
- border-radius:14px;
- border:1px solid #514361;
- background:#110e1d;
- color:white;
- font-size:16px;
-}
-.notice{
- background:#332740;
- padding:15px;
- border-radius:14px;
- color:#ddd;
- line-height:1.6;
- margin:15px 0;
-}
-.song{
- display:flex;
- align-items:center;
- gap:12px;
- padding:12px 0;
- border-bottom:1px solid #393047;
+ margin-bottom:18px;
+ box-shadow:0 8px 25px #0005;
 }
 .cover{
- background:linear-gradient(135deg,#a76bb7,#f0c35d);
- padding:15px;
- border-radius:13px;
- font-size:25px;
-}
-.song-info{flex:1}
-.song-info small{display:block;color:#aaa;margin-top:5px}
-button{
- border:0;
- border-radius:12px;
- padding:12px 16px;
- background:#45345e;
- color:white;
- font-size:14px;
-}
-.primary{background:#e8bd61;color:#21162e;font-weight:bold}
-button:disabled{opacity:.4}
-.language{
+ width:180px;height:180px;
+ border-radius:50%;
+ margin:12px auto 20px;
+ background:linear-gradient(135deg,#f0abfc,#7c3aed,#312e81);
  display:flex;
- justify-content:space-between;
  align-items:center;
- padding:14px 0;
- border-bottom:1px solid #40354c;
+ justify-content:center;
+ font-size:75px;
+ box-shadow:0 0 35px #a855f7;
 }
-.mic{
- font-size:65px;
- text-align:center;
- padding:20px;
+.playing .cover{animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h2{text-align:center;margin:8px}
+#trackName{text-align:center;color:#f0abfc}
+.status{text-align:center;color:#ddd;margin:12px}
+.controls{
+ display:flex;justify-content:center;
+ align-items:center;gap:15px;margin:18px 0;
 }
-.timer{text-align:center;font-size:32px;color:#f4cc70}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.status{text-align:center;color:#ccc;line-height:1.5}
-.empty{text-align:center;color:#d9c77b;padding:25px}
-.empty small{display:block;color:#aaa;margin-top:10px}
-.bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- background:#191528;
- border-top:1px solid #393047;
- display:flex;
- justify-content:space-around;
- padding:12px 0;
+button{
+ border:0;border-radius:30px;
+ padding:13px 20px;
+ color:white;background:#7c3aed;
+ font-size:16px;font-weight:bold;
+ cursor:pointer;
 }
-.bottom-nav a{
- text-decoration:none;
- color:#c8b8df;
- text-align:center;
- font-size:23px;
+button:active{transform:scale(.94)}
+.mainplay{
+ width:65px;height:65px;
+ border-radius:50%;
+ font-size:24px;
+ background:linear-gradient(135deg,#ec4899,#7c3aed);
 }
-.bottom-nav small{display:block;font-size:12px}
-.hidden{display:none}
+.secondary{background:#ffffff20}
+.volume{width:100%;accent-color:#d946ef}
+.section-title{color:#f0abfc}
+.song-item{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:13px;
+ margin-top:10px;
+ background:#ffffff12;border-radius:12px;
+}
+footer{text-align:center;padding:20px;color:#aaa}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="brand">
-  <span class="logo">♫</span>
-  <div>
-   <b>MAGIC SONG</b>
-   <small>Your Music, Your Voice</small>
-  </div>
- </div>
- <button class="avatar" aria-label="Profile">👤</button>
+ <h1>✨ MAGIC SONG ✨</h1>
+ <p>তোমার পছন্দের সুর, তোমার নিজের পৃথিবী</p>
 </header>
 
-<main>
+<div class="container">
 
-<section class="welcome" id="home">
- <p class="eyebrow">WELCOME TO YOUR MUSIC WORLD</p>
- <h1>Feel the music.<br><em>Share your voice.</em></h1>
- <p class="muted">Listen, sing along, record your voice and share your performance.</p>
-</section>
+ <div class="card" id="musicPlayer">
+  <h2>🎧 Music Player</h2>
 
-<section class="section">
- <div class="section-head">
-  <h2>🎵 Discover Songs</h2>
-  <span class="muted">Home</span>
+  <div class="cover">🎵</div>
+
+  <h2 id="trackName">Magic Melody 1</h2>
+  <div class="status" id="musicStatus">
+   তোমার গান শুরু করো!
+  </div>
+
+  <div class="controls">
+   <button class="secondary" id="prevMusic">⏮</button>
+   <button class="mainplay" id="playMusic">▶</button>
+   <button class="secondary" id="nextMusic">⏭</button>
+  </div>
+
+  <p>🔊 Volume</p>
+  <input class="volume" id="musicVolume"
+   type="range" min="0" max="1" step="0.01" value="0.5">
  </div>
 
- <input class="search" id="search"
- type="search" placeholder="Search songs or artists...">
-
- <div class="notice">
-  আপনার পছন্দের গান এখানে আসবে।
-  অনুমোদিত অনলাইন মিউজিক ক্যাটালগ যুক্ত করার কাজ বাকি।
+ <div class="card">
+  <h2 class="section-title">❤️ Favorite Songs</h2>
+  <div class="song-item">
+   <span>Magic Melody 1</span>
+   <button class="secondary" id="favoriteButton">♡ Favorite</button>
+  </div>
+  <p style="color:#bbb;font-size:13px">
+   পছন্দের ডেমো সুরটি Favorite-এ যোগ করো।
+  </p>
  </div>
 
- <h3>🌐 Online Music</h3>
-
- <div class="language">
-  <b>বাংলা গান 🇮🇳</b>
-  <span class="muted">Coming Soon</span>
+ <div class="card">
+  <h2 class="section-title">🎼 Music Collection</h2>
+  <div class="song-item">
+   <span>🎵 Magic Melody 1</span>
+   <button onclick="selectSong(0)">Play</button>
+  </div>
+  <div class="song-item">
+   <span>🎵 Magic Melody 2</span>
+   <button onclick="selectSong(1)">Play</button>
+  </div>
+  <div class="song-item">
+   <span>🎵 Magic Melody 3</span>
+   <button onclick="selectSong(2)">Play</button>
+  </div>
  </div>
 
- <div class="language">
-  <b>হিন্দি গান 🇮🇳</b>
-  <span class="muted">Coming Soon</span>
+ <div class="card">
+  <h2 class="section-title">🎤 Voice Song</h2>
+  <p style="text-align:center;color:#ddd">
+   নিজের কণ্ঠে গান রেকর্ড করার সুবিধা
+   পরবর্তী ধাপে যুক্ত করা হবে।
+  </p>
  </div>
 
- <div class="language">
-  <b>তামিল গান 🇮🇳</b>
-  <span class="muted">Coming Soon</span>
- </div>
+</div>
 
- <p class="muted">
-  গান যুক্ত হলে এখানে Play করা যাবে।
- </p>
-</section>
-
-<section class="section" id="favorites">
- <div class="section-head">
-  <h2>❤️ Favorite Songs</h2>
- </div>
- <div class="empty">
-  ♡
-  <p>Your favorite songs will appear here.</p>
-  <small>Save your favorite music.</small>
- </div>
-</section>
-
-<section class="section" id="voice">
- <div class="section-head">
-  <h2>🎙️ Voice Song</h2>
-  <span style="color:#f4cc70">● RECORD</span>
- </div>
-
- <p class="muted">
-  নিজের গলায় গান রেকর্ড করুন।
- </p>
-
- <div class="mic">🎙️</div>
- <div class="timer" id="timer">00:00</div>
-
- <div class="actions">
-  <button class="primary" id="recordBtn">
-   Start Recording
-  </button>
-  <button id="stopBtn" disabled>
-   Stop
-  </button>
- </div>
-
- <p class="status" id="recordStatus">
-  রেকর্ড করতে Microphone অনুমতি দিন।
- </p>
-
- <audio id="playback" controls class="hidden"
- style="width:100%"></audio>
-
- <div class="actions hidden" id="saveActions">
-  <button id="downloadBtn">⬇ Download</button>
-  <button id="shareBtn">↗ Share</button>
- </div>
-</section>
-
-<section class="section" id="community">
- <h2>◎ Community</h2>
- <div class="notice">
-  এখানে ভবিষ্যতে অন্যদের Voice Song শোনা ও শেয়ার করা যাবে।
-  Secure Login এবং Cloud Storage যুক্ত করার কাজ বাকি।
- </div>
-</section>
-
-</main>
-
-<nav class="bottom-nav">
- <a href="#home">⌂<small>Home</small></a>
- <a href="#favorites">♡<small>Favorites</small></a>
- <a href="#voice">🎙<small>Voice</small></a>
- <a href="#community">◎<small>Community</small></a>
-</nav>
+<footer>✨ MAGIC SONG © 2026 ✨</footer>
 
 <script>
-const recordBtn = document.getElementById("recordBtn");
-const stopBtn = document.getElementById("stopBtn");
-const timer = document.getElementById("timer");
-const statusText = document.getElementById("recordStatus");
-const playback = document.getElementById("playback");
-const saveActions = document.getElementById("saveActions");
+const musicPlayer=document.getElementById("musicPlayer");
+const playMusic=document.getElementById("playMusic");
+const musicStatus=document.getElementById("musicStatus");
+const trackName=document.getElementById("trackName");
+const musicVolume=document.getElementById("musicVolume");
 
-let recorder;
-let chunks = [];
-let recordingBlob;
-let seconds = 0;
-let timerInterval;
-let stream;
+let audioContext;
+let masterGain;
+let musicTimer;
+let playing=false;
+let songIndex=0;
+let noteIndex=0;
 
-function showTime(){
- const m = String(Math.floor(seconds/60)).padStart(2,"0");
- const s = String(seconds%60).padStart(2,"0");
- timer.textContent = m + ":" + s;
+const melodies=[
+ {name:"Magic Melody 1",notes:[262,330,392,330,294,349,440,392]},
+ {name:"Magic Melody 2",notes:[294,370,440,370,330,392,494,440]},
+ {name:"Magic Melody 3",notes:[330,392,494,440,392,330,294,262]}
+];
+
+function setupAudio(){
+ if(!audioContext){
+  audioContext=new(window.AudioContext||window.webkitAudioContext)();
+  masterGain=audioContext.createGain();
+  masterGain.gain.value=Number(musicVolume.value);
+  masterGain.connect(audioContext.destination);
+ }
 }
 
-recordBtn.addEventListener("click", async () => {
- try {
-  stream = await navigator.mediaDevices.getUserMedia({audio:true});
+function playNote(frequency){
+ const osc=audioContext.createOscillator();
+ const gain=audioContext.createGain();
 
-  chunks = [];
-  seconds = 0;
-  showTime();
+ osc.type="sine";
+ osc.frequency.value=frequency;
 
-  const mime = MediaRecorder.isTypeSupported("audio/webm")
-   ? "audio/webm" : "";
+ gain.gain.setValueAtTime(0.001,audioContext.currentTime);
+ gain.gain.linearRampToValueAtTime(.16,audioContext.currentTime+.04);
+ gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.35);
 
-  recorder = new MediaRecorder(stream, mime ? {mimeType:mime} : {});
+ osc.connect(gain);
+ gain.connect(masterGain);
+ osc.start();
+ osc.stop(audioContext.currentTime+.4);
+}
 
-  recorder.ondataavailable = event => {
-   if(event.data.size > 0) chunks.push(event.data);
-  };
+function musicStep(){
+ if(!playing)return;
+ const notes=melodies[songIndex].notes;
+ playNote(notes[noteIndex%notes.length]);
+ noteIndex++;
+}
 
-  recorder.onstop = () => {
-   recordingBlob = new Blob(chunks, {type:recorder.mimeType || "audio/webm"});
-   playback.src = URL.createObjectURL(recordingBlob);
-   playback.classList.remove("hidden");
-   saveActions.classList.remove("hidden");
-   statusText.textContent = "রেকর্ডিং সম্পূর্ণ হয়েছে!";
-   stream.getTracks().forEach(track => track.stop());
-  };
+async function startMusic(){
+ setupAudio();
+ try{
+  await audioContext.resume();
+ }catch(e){
+  musicStatus.textContent="Audio চালু করা যায়নি। আবার চেষ্টা করো।";
+  return;
+ }
 
-  recorder.start();
+ if(playing)return;
 
-  recordBtn.disabled = true;
-  stopBtn.disabled = false;
-  statusText.textContent = "আপনার গান রেকর্ড হচ্ছে...";
+ playing=true;
+ musicPlayer.classList.add("playing");
+ playMusic.textContent="⏸";
+ musicStatus.textContent="🎵 Demo music চলছে!";
 
-  timerInterval = setInterval(() => {
-   seconds++;
-   showTime();
-  },1000);
+ musicStep();
+ musicTimer=setInterval(musicStep,400);
+}
 
- } catch(error) {
-  statusText.textContent = "Microphone অনুমতি দিন এবং আবার চেষ্টা করুন।";
+function pauseMusic(){
+ playing=false;
+ clearInterval(musicTimer);
+ musicPlayer.classList.remove("playing");
+ playMusic.textContent="▶";
+ musicStatus.textContent="Music paused";
+}
+
+playMusic.addEventListener("click",()=>{
+ if(playing)pauseMusic();
+ else startMusic();
+});
+
+function selectSong(index){
+ pauseMusic();
+ songIndex=index;
+ noteIndex=0;
+ trackName.textContent=melodies[songIndex].name;
+ startMusic();
+}
+
+function changeSong(direction){
+ let next=(songIndex+direction+melodies.length)%melodies.length;
+ selectSong(next);
+}
+
+document.getElementById("nextMusic").addEventListener("click",()=>changeSong(1));
+document.getElementById("prevMusic").addEventListener("click",()=>changeSong(-1));
+
+musicVolume.addEventListener("input",()=>{
+ if(masterGain){
+  masterGain.gain.value=Number(musicVolume.value);
  }
 });
 
-stopBtn.addEventListener("click", () => {
- if(recorder && recorder.state === "recording"){
-  recorder.stop();
-  clearInterval(timerInterval);
-  recordBtn.disabled = false;
-  stopBtn.disabled = true;
- }
-});
-
-document.getElementById("downloadBtn").addEventListener("click", () => {
- if(!recordingBlob) return;
-
- const url = URL.createObjectURL(recordingBlob);
- const link = document.createElement("a");
- link.href = url;
- link.download = "MAGIC-SONG-Recording.webm";
- link.click();
- URL.revokeObjectURL(url);
-});
-
-document.getElementById("shareBtn").addEventListener("click", async () => {
- if(!recordingBlob) return;
-
- const file = new File(
-  [recordingBlob],
-  "MAGIC-SONG-Recording.webm",
-  {type:recordingBlob.type}
- );
-
- try {
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:"My Magic Song"});
-  } else {
-   statusText.textContent = "এই ডিভাইসে সরাসরি Share সমর্থিত নয়। Download করুন।";
-  }
- } catch(error) {
-  statusText.textContent = "Share বাতিল হয়েছে।";
- }
-});
-
-document.getElementById("search").addEventListener("input", event => {
- const query = event.target.value.toLowerCase();
- document.querySelectorAll(".language").forEach(item => {
-  item.style.display = item.textContent.toLowerCase().includes(query)
-   ? "flex" : "none";
- });
+let favorite=false;
+document.getElementById("favoriteButton").addEventListener("click",function(){
+ favorite=!favorite;
+ this.textContent=favorite?"♥ Favorite":"♡ Favorite";
+ this.style.background=favorite?"#db2777":"#ffffff20";
 });
 </script>
 
 </body>
 </html>
 
-<section class="section" id="musicPlayer">
-  <h2>🎵 MAGIC MUSIC PLAYER</h2>
-  <p class="muted" id="trackName">Magic Melody 1</p>
-
-  <div id="musicDisc" style="
-    width:150px;height:150px;margin:25px auto;
-    border-radius:50%;
-    background:radial-gradient(circle,#f4cc70 0 12%,#49305f 13% 45%,#17132b 46% 65%,#a76bb7 66%);
-    display:flex;align-items:center;justify-content:center;
-    font-size:45px;box-shadow:0 0 30px #a76bb7;">
-    🎵
-  </div>
-
-  <div id="musicBars" style="
-    display:flex;justify-content:center;gap:7px;
-    height:45px;align-items:center;">
-    <span class="musicBar"></span>
-    <span class="musicBar"></span>
-    <span class="musicBar"></span>
-    <span class="musicBar"></span>
-    <span class="musicBar"></span>
-    <span class="musicBar"></span>
-    <span class="musicBar"></span>
-  </div>
-
-  <style>
-    .musicBar{
-      width:7px;height:8px;background:#f4cc70;
-      border-radius:8px;
-    }
-    #musicPlayer.playing .musicBar{
-      animation:dance .45s infinite alternate;
-    }
-    #musicPlayer.playing .musicBar:nth-child(2n){
-      animation-duration:.7s;
-    }
-    #musicPlayer.playing #musicDisc{
-      animation:spin 5s linear infinite;
-    }
-    @keyframes dance{
-      from{height:8px}
-      to{height:40px}
-    }
-    @keyframes spin{
-      to{transform:rotate(360deg)}
-    }
-  </style>
-
-  <div class="actions">
-    <button id="prevMusic">⏮</button>
-    <button class="primary" id="playMusic">▶ Play</button>
-    <button id="nextMusic">⏭</button>
-  </div>
-
-  <p class="muted">🔊 Volume</p>
-  <input id="musicVolume" type="range"
-    min="0" max="1" step="0.1" value="0.5"
-    style="width:100%">
-
-  <p class="status" id="musicStatus">
-    Demo music প্রস্তুত। Play চাপুন।
-  </p>
-</section>
 
 
 
