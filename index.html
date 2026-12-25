@@ -1,136 +1,375 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="bn">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#17132b">
-  <title>MAGIC SONG</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17132b">
+<title>MAGIC SONG</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#17132b;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding-bottom:90px;
+}
+header{
+ background:#211936;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #39304c;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ background:#44305e;
+ color:#f4cc70;
+ padding:15px;
+ border-radius:15px;
+ font-size:27px;
+}
+.brand b{color:#f4cc70;font-size:22px}
+.brand small{display:block;color:#aaa;margin-top:5px}
+.avatar{font-size:25px;background:#332746;border:0;border-radius:50%;padding:12px}
+main{padding:18px}
+.welcome{padding:30px 5px}
+.eyebrow{color:#f4cc70;letter-spacing:3px;font-size:12px}
+h1{font-size:38px;line-height:1.25}
+em{color:#f4cc70;font-style:normal}
+.muted{color:#aaa}
+.section{
+ background:#211b32;
+ border:1px solid #393047;
+ border-radius:24px;
+ padding:20px;
+ margin:18px 0;
+}
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+h2{font-size:21px}
+.search{
+ width:100%;
+ padding:16px;
+ border-radius:14px;
+ border:1px solid #514361;
+ background:#110e1d;
+ color:white;
+ font-size:16px;
+}
+.notice{
+ background:#332740;
+ padding:15px;
+ border-radius:14px;
+ color:#ddd;
+ line-height:1.6;
+ margin:15px 0;
+}
+.song{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid #393047;
+}
+.cover{
+ background:linear-gradient(135deg,#a76bb7,#f0c35d);
+ padding:15px;
+ border-radius:13px;
+ font-size:25px;
+}
+.song-info{flex:1}
+.song-info small{display:block;color:#aaa;margin-top:5px}
+button{
+ border:0;
+ border-radius:12px;
+ padding:12px 16px;
+ background:#45345e;
+ color:white;
+ font-size:14px;
+}
+.primary{background:#e8bd61;color:#21162e;font-weight:bold}
+button:disabled{opacity:.4}
+.language{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 0;
+ border-bottom:1px solid #40354c;
+}
+.mic{
+ font-size:65px;
+ text-align:center;
+ padding:20px;
+}
+.timer{text-align:center;font-size:32px;color:#f4cc70}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.status{text-align:center;color:#ccc;line-height:1.5}
+.empty{text-align:center;color:#d9c77b;padding:25px}
+.empty small{display:block;color:#aaa;margin-top:10px}
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:#191528;
+ border-top:1px solid #393047;
+ display:flex;
+ justify-content:space-around;
+ padding:12px 0;
+}
+.bottom-nav a{
+ text-decoration:none;
+ color:#c8b8df;
+ text-align:center;
+ font-size:23px;
+}
+.bottom-nav small{display:block;font-size:12px}
+.hidden{display:none}
+</style>
 </head>
+
 <body>
-<header class="top">
-  <div class="brand"><span class="note">♫</span><div><b>MAGIC SONG</b><small>Your Music, Your Voice</small></div></div>
-  <button class="avatar" aria-label="Profile">👤</button>
+
+<header>
+ <div class="brand">
+  <span class="logo">♫</span>
+  <div>
+   <b>MAGIC SONG</b>
+   <small>Your Music, Your Voice</small>
+  </div>
+ </div>
+ <button class="avatar" aria-label="Profile">👤</button>
 </header>
+
 <main>
-  <section class="welcome">
-    <p class="eyebrow">WELCOME TO YOUR MUSIC WORLD</p>
-    <h1>Feel the music.<br><em>Share your voice.</em></h1>
-    <p>Listen, sing along, record your voice and share your performance.</p>
-  </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Discover songs</h2><span class="muted">Home</span></div>
-    <input id="search" class="search" type="search" placeholder="Search songs or artists…" aria-label="Search songs">
-    <div class="notice">Your music catalogue will appear here after we connect licensed music sources.</div>
-    <div class="song-row">
-      <div class="cover">♫</div><div class="song-info"><b>Demo backing track</b><small>Practice track placeholder</small></div>
-      <button class="small-btn" id="demoPlay">▶ Preview</button>
-    </div>
-    <audio id="demoAudio" preload="none"></audio>
-    <p class="hint">No copyrighted songs are bundled with this starter. Add music you own or have permission to use.</p>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>Favorite Songs</h2><span class="muted">♡ Saved</span></div>
-    <div class="empty">♡<br><b>Your favorites will live here</b><small>Save songs you love to find them quickly.</small></div>
-  </section>
-
-  <section class="section voice">
-    <div class="section-head"><h2>Voice Song</h2><span class="live">● RECORD</span></div>
-    <p>Choose a backing track, sing along and record your voice.</p>
-    <div class="mic">🎙️</div>
-    <div class="timer" id="timer">00:00</div>
-    <div class="record-actions">
-      <button class="primary" id="recordBtn">Start recording</button>
-      <button class="secondary" id="stopBtn" disabled>Stop</button>
-    </div>
-    <p class="status" id="recordStatus" role="status">Microphone access is requested when you start recording.</p>
-    <audio id="playback" controls hidden></audio>
-    <div class="record-actions" id="saveActions" hidden>
-      <button class="secondary" id="downloadBtn">⬇ Download</button>
-      <button class="secondary" id="shareBtn">↗ Share</button>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>Community</h2><span class="muted">Coming next</span></div>
-    <div class="notice">A community feed for listening to other people’s performances will be added after secure sign-in and cloud storage are connected.</div>
-  </section>
-</main>
-<nav class="bottom-nav">
-  <a href="#home">⌂<small>Home</small></a><a href="#favorites">♡<small>Favorites</small></a><a href="#voice">🎙<small>Voice</small></a><a href="#community">◎<small>Community</small></a>
-</nav>
-<script src="app.js"></script>
-<script>
-if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
-</script>
-</body>
-</html>
-<div class="music-picker">
-  <h3>🎵 Choose Your Song</h3>
-  <p>Select music from your phone</p>
-  <input
-    type="file"
-    id="backingTrack"
-    accept="audio/*"
-  >
-  <audio
-    id="backingAudio"
-    controls
-    preload="metadata"
-    style="width:100%;margin-top:15px;"
-  ></audio>
-</div>
-const backingTrack = document.getElementById("backingTrack");
-const backingAudio = document.getElementById("backingAudio");
-
-backingTrack.addEventListener("change", function () {
-  const file = this.files[0];
-
-  if (!file) return;
-
-  if (backingAudio.src) {
-    URL.revokeObjectURL(backingAudio.src);
-  }
-
-  backingAudio.src = URL.createObjectURL(file);
-  backingAudio.load();
-});
-<section id="online-music">
-  <h2>🎵 MAGIC SONG</h2>
-  <h3>অনলাইন গান শুনুন</h3>
-
-  <div>
-    <h3>বাংলা গান 🇮🇳</h3>
-    <button onclick="MagicSong.play(0)">▶ Play</button>
-  </div>
-
-  <div>
-    <h3>হিন্দি গান 🇮🇳</h3>
-    <button onclick="MagicSong.play(1)">▶ Play</button>
-  </div>
-
-  <div>
-    <h3>তামিল গান 🇮🇳</h3>
-    <button onclick="MagicSong.play(2)">▶ Play</button>
-  </div>
-
-  <hr>
-
-  <button onclick="MagicSong.pause()">⏸ Pause</button>
-  <button onclick="MagicSong.resume()">▶ Resume</button>
-  <button onclick="MagicSong.stop()">⏹ Stop</button>
-
-  <p>🔊 Volume</p>
-  <input type="range" min="0" max="1"
-    step="0.1" value="1"
-    oninput="MagicSong.setVolume(this.value)">
+<section class="welcome" id="home">
+ <p class="eyebrow">WELCOME TO YOUR MUSIC WORLD</p>
+ <h1>Feel the music.<br><em>Share your voice.</em></h1>
+ <p class="muted">Listen, sing along, record your voice and share your performance.</p>
 </section>
 
-<script src="app.js"></script>
+<section class="section">
+ <div class="section-head">
+  <h2>🎵 Discover Songs</h2>
+  <span class="muted">Home</span>
+ </div>
+
+ <input class="search" id="search"
+ type="search" placeholder="Search songs or artists...">
+
+ <div class="notice">
+  আপনার পছন্দের গান এখানে আসবে।
+  অনুমোদিত অনলাইন মিউজিক ক্যাটালগ যুক্ত করার কাজ বাকি।
+ </div>
+
+ <h3>🌐 Online Music</h3>
+
+ <div class="language">
+  <b>বাংলা গান 🇮🇳</b>
+  <span class="muted">Coming Soon</span>
+ </div>
+
+ <div class="language">
+  <b>হিন্দি গান 🇮🇳</b>
+  <span class="muted">Coming Soon</span>
+ </div>
+
+ <div class="language">
+  <b>তামিল গান 🇮🇳</b>
+  <span class="muted">Coming Soon</span>
+ </div>
+
+ <p class="muted">
+  গান যুক্ত হলে এখানে Play করা যাবে।
+ </p>
+</section>
+
+<section class="section" id="favorites">
+ <div class="section-head">
+  <h2>❤️ Favorite Songs</h2>
+ </div>
+ <div class="empty">
+  ♡
+  <p>Your favorite songs will appear here.</p>
+  <small>Save your favorite music.</small>
+ </div>
+</section>
+
+<section class="section" id="voice">
+ <div class="section-head">
+  <h2>🎙️ Voice Song</h2>
+  <span style="color:#f4cc70">● RECORD</span>
+ </div>
+
+ <p class="muted">
+  নিজের গলায় গান রেকর্ড করুন।
+ </p>
+
+ <div class="mic">🎙️</div>
+ <div class="timer" id="timer">00:00</div>
+
+ <div class="actions">
+  <button class="primary" id="recordBtn">
+   Start Recording
+  </button>
+  <button id="stopBtn" disabled>
+   Stop
+  </button>
+ </div>
+
+ <p class="status" id="recordStatus">
+  রেকর্ড করতে Microphone অনুমতি দিন।
+ </p>
+
+ <audio id="playback" controls class="hidden"
+ style="width:100%"></audio>
+
+ <div class="actions hidden" id="saveActions">
+  <button id="downloadBtn">⬇ Download</button>
+  <button id="shareBtn">↗ Share</button>
+ </div>
+</section>
+
+<section class="section" id="community">
+ <h2>◎ Community</h2>
+ <div class="notice">
+  এখানে ভবিষ্যতে অন্যদের Voice Song শোনা ও শেয়ার করা যাবে।
+  Secure Login এবং Cloud Storage যুক্ত করার কাজ বাকি।
+ </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+ <a href="#home">⌂<small>Home</small></a>
+ <a href="#favorites">♡<small>Favorites</small></a>
+ <a href="#voice">🎙<small>Voice</small></a>
+ <a href="#community">◎<small>Community</small></a>
+</nav>
+
+<script>
+const recordBtn = document.getElementById("recordBtn");
+const stopBtn = document.getElementById("stopBtn");
+const timer = document.getElementById("timer");
+const statusText = document.getElementById("recordStatus");
+const playback = document.getElementById("playback");
+const saveActions = document.getElementById("saveActions");
+
+let recorder;
+let chunks = [];
+let recordingBlob;
+let seconds = 0;
+let timerInterval;
+let stream;
+
+function showTime(){
+ const m = String(Math.floor(seconds/60)).padStart(2,"0");
+ const s = String(seconds%60).padStart(2,"0");
+ timer.textContent = m + ":" + s;
+}
+
+recordBtn.addEventListener("click", async () => {
+ try {
+  stream = await navigator.mediaDevices.getUserMedia({audio:true});
+
+  chunks = [];
+  seconds = 0;
+  showTime();
+
+  const mime = MediaRecorder.isTypeSupported("audio/webm")
+   ? "audio/webm" : "";
+
+  recorder = new MediaRecorder(stream, mime ? {mimeType:mime} : {});
+
+  recorder.ondataavailable = event => {
+   if(event.data.size > 0) chunks.push(event.data);
+  };
+
+  recorder.onstop = () => {
+   recordingBlob = new Blob(chunks, {type:recorder.mimeType || "audio/webm"});
+   playback.src = URL.createObjectURL(recordingBlob);
+   playback.classList.remove("hidden");
+   saveActions.classList.remove("hidden");
+   statusText.textContent = "রেকর্ডিং সম্পূর্ণ হয়েছে!";
+   stream.getTracks().forEach(track => track.stop());
+  };
+
+  recorder.start();
+
+  recordBtn.disabled = true;
+  stopBtn.disabled = false;
+  statusText.textContent = "আপনার গান রেকর্ড হচ্ছে...";
+
+  timerInterval = setInterval(() => {
+   seconds++;
+   showTime();
+  },1000);
+
+ } catch(error) {
+  statusText.textContent = "Microphone অনুমতি দিন এবং আবার চেষ্টা করুন।";
+ }
+});
+
+stopBtn.addEventListener("click", () => {
+ if(recorder && recorder.state === "recording"){
+  recorder.stop();
+  clearInterval(timerInterval);
+  recordBtn.disabled = false;
+  stopBtn.disabled = true;
+ }
+});
+
+document.getElementById("downloadBtn").addEventListener("click", () => {
+ if(!recordingBlob) return;
+
+ const url = URL.createObjectURL(recordingBlob);
+ const link = document.createElement("a");
+ link.href = url;
+ link.download = "MAGIC-SONG-Recording.webm";
+ link.click();
+ URL.revokeObjectURL(url);
+});
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+ if(!recordingBlob) return;
+
+ const file = new File(
+  [recordingBlob],
+  "MAGIC-SONG-Recording.webm",
+  {type:recordingBlob.type}
+ );
+
+ try {
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:"My Magic Song"});
+  } else {
+   statusText.textContent = "এই ডিভাইসে সরাসরি Share সমর্থিত নয়। Download করুন।";
+  }
+ } catch(error) {
+  statusText.textContent = "Share বাতিল হয়েছে।";
+ }
+});
+
+document.getElementById("search").addEventListener("input", event => {
+ const query = event.target.value.toLowerCase();
+ document.querySelectorAll(".language").forEach(item => {
+  item.style.display = item.textContent.toLowerCase().includes(query)
+   ? "flex" : "none";
+ });
+});
+</script>
+
 </body>
 </html>
+
 
 
