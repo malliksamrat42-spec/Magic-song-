@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100c27">
 <title>MAGIC SONG</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -14,12 +15,13 @@ body{
  min-height:100vh
 }
 header{
- text-align:center;padding:24px;
+ text-align:center;padding:25px 15px;
  background:linear-gradient(120deg,#6b21a8,#312e81);
  border-radius:0 0 28px 28px
 }
 header h1{font-size:30px;margin:5px}
-.container{max-width:550px;margin:auto;padding:16px}
+header p{color:#eee}
+.container{max-width:600px;margin:auto;padding:16px}
 .card{
  background:#ffffff12;border:1px solid #ffffff25;
  border-radius:20px;padding:18px;margin-bottom:17px
@@ -34,30 +36,34 @@ h2{text-align:center;color:#f0abfc}
 .playing .cover{animation:spin 7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #trackName{text-align:center}
-.status{text-align:center;color:#ddd;margin:12px}
-.controls{display:flex;justify-content:center;gap:12px;margin:18px}
-button,select{
- border:0;border-radius:25px;padding:12px 17px;
+.status{text-align:center;color:#ddd;margin:12px;min-height:20px}
+.controls{display:flex;justify-content:center;gap:10px;margin:18px;flex-wrap:wrap}
+button,select,input{
+ border:0;border-radius:25px;padding:12px 15px;
  color:white;background:#7c3aed;font-size:15px;
- font-weight:bold;cursor:pointer
+ font-weight:bold
 }
+button{cursor:pointer}
+button:disabled{opacity:.4}
 select{width:100%;margin:8px 0;background:#39245e}
-button:active{transform:scale(.96)}
+input[type=search]{width:100%;background:#39245e;margin:8px 0}
+input[type=range]{width:100%;accent-color:#d946ef}
 .mainplay{width:62px;height:62px;border-radius:50%;font-size:23px}
 .secondary{background:#ffffff20}
-input[type=range]{width:100%;accent-color:#d946ef}
+.record{background:#db2777}
 .song-item{
  display:flex;justify-content:space-between;align-items:center;
  gap:8px;padding:12px;margin-top:9px;
  background:#ffffff12;border-radius:12px
 }
-.song-item span{flex:1}
-.small{font-size:13px;color:#ccc}
-.record{background:#db2777}
+.song-item span{flex:1;min-width:0;overflow-wrap:anywhere}
+.small{font-size:13px;color:#ccc;line-height:1.6}
 audio{width:100%;margin-top:12px}
 footer{text-align:center;color:#aaa;padding:20px}
+a{color:#f0abfc}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -68,12 +74,12 @@ footer{text-align:center;color:#aaa;padding:20px}
 <div class="container">
 
 <div class="card" id="musicPlayer">
-<h2>🎧 বাংলা Music Player</h2>
+<h2>🎧 MAGIC MUSIC PLAYER</h2>
 <div class="cover">🎵</div>
-<h2 id="trackName">বাংলা গান নির্বাচন করো</h2>
-<div class="status" id="musicStatus">গান চালানোর জন্য নির্বাচন করো</div>
+<h2 id="trackName">গান নির্বাচন করো</h2>
+<div class="status" id="musicStatus">গান নির্বাচন করে Play করো</div>
 
-<audio id="audio" controls></audio>
+<audio id="audio" controls preload="none"></audio>
 
 <div class="controls">
 <button class="secondary" id="prev">⏮</button>
@@ -82,210 +88,551 @@ footer{text-align:center;color:#aaa;padding:20px}
 </div>
 
 <p>🔊 Volume</p>
-<input type="range" id="volume" min="0" max="1" step=".01" value=".7">
+<input type="range" id="volume"
+min="0" max="1" step=".01" value=".7">
 </div>
 
 <div class="card">
-<h2>🎼 বাংলা গানের বিভাগ</h2>
-<select id="category">
-<option value="all">সব বাংলা গান</option>
-<option>রবীন্দ্রসংগীত</option>
-<option>নজরুলগীতি</option>
-<option>আধুনিক বাংলা</option>
-<option>পুরোনো বাংলা</option>
-<option>নতুন বাংলা</option>
-<option>লোকগীতি ও বাউল</option>
-<option>প্রেমের গান</option>
-<option>বিরহের গান</option>
-<option>বাংলা সিনেমার গান</option>
-<option>ভক্তিমূলক গান</option>
+<h2>🎼 Music Library</h2>
+
+<select id="language">
+<option value="all">সব ভাষার গান</option>
+<option value="bn">বাংলা গান</option>
+<option value="hi">হিন্দি গান</option>
+<option value="ta">তামিল গান</option>
 </select>
+
+<input type="search" id="search"
+placeholder="গানের নাম খুঁজুন...">
+
+<select id="category">
+<option value="all">সব বিভাগ</option>
+</select>
+
 <div id="songList"></div>
 </div>
 
 <div class="card">
 <h2>❤️ Favorite Songs</h2>
-<div id="favorites" class="small">এখনও কোনো গান Favorite করা হয়নি।</div>
+<div id="favorites" class="small">
+এখনও কোনো গান Favorite করা হয়নি।
+</div>
 </div>
 
 <div class="card">
 <h2>🎤 Voice Song</h2>
-<p class="small">গান চালিয়ে মাইক্রোফোনে নিজের কণ্ঠ রেকর্ড করো।</p>
+<p class="small">
+মাইক্রোফোন ব্যবহার করে নিজের কণ্ঠ রেকর্ড করো।
+</p>
+
 <div class="controls">
 <button class="record" id="record">🔴 Record</button>
 <button class="secondary" id="stop" disabled>⏹ Stop</button>
 </div>
-<div class="status" id="recordStatus">রেকর্ডিং শুরু করো</div>
+
+<div class="status" id="recordStatus">
+রেকর্ডিং শুরু করো
+</div>
+
 <audio id="voicePlayback" controls></audio>
-<a id="download" style="display:none;color:#f0abfc" download="Magic-Song-Voice.webm">⬇ রেকর্ডিং ডাউনলোড</a>
+
+<div class="controls">
+<a id="download" style="display:none"
+download="Magic-Song-Voice.webm">⬇ Download</a>
+<button class="secondary" id="share" disabled>
+Share
+</button>
+</div>
+</div>
+
+<div class="card">
+<h2>☁️ Firebase Music</h2>
+<p class="small">
+গানগুলো Firebase Storage থেকে লোড হবে।
+Firebase সেটআপ এবং গান আপলোড করার পর এখানে গান চালানো যাবে।
+</p>
+<div class="status" id="firebaseStatus">
+Firebase সংযোগ পরীক্ষা হচ্ছে...
+</div>
 </div>
 
 </div>
 
 <footer>✨ MAGIC SONG © 2026 ✨</footer>
 
-<script>
-const songs = [
- {name:"বাংলা গান ১",category:"আধুনিক বাংলা",url:""},
- {name:"বাংলা গান ২",category:"রবীন্দ্রসংগীত",url:""},
- {name:"বাংলা গান ৩",category:"নজরুলগীতি",url:""},
- {name:"বাংলা গান ৪",category:"পুরোনো বাংলা",url:""},
- {name:"বাংলা গান ৫",category:"নতুন বাংলা",url:""},
- {name:"বাংলা গান ৬",category:"লোকগীতি ও বাউল",url:""},
- {name:"বাংলা গান ৭",category:"প্রেমের গান",url:""},
- {name:"বাংলা গান ৮",category:"বিরহের গান",url:""},
- {name:"বাংলা গান ৯",category:"বাংলা সিনেমার গান",url:""},
- {name:"বাংলা গান ১০",category:"ভক্তিমূলক গান",url:""}
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+ getStorage,
+ ref,
+ getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
+
+
+// =================================
+// 1. FIREBASE CONFIGURATION
+// =================================
+
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_STORAGE_BUCKET",
+ messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+let storage = null;
+let firebaseReady = false;
+
+try {
+ const app = initializeApp(firebaseConfig);
+ storage = getStorage(app);
+
+ if (
+ firebaseConfig.apiKey !== "YOUR_API_KEY" &&
+ firebaseConfig.projectId !== "YOUR_PROJECT_ID"
+ ) {
+  firebaseReady = true;
+  document.getElementById("firebaseStatus").textContent =
+  "Firebase সংযুক্ত হয়েছে।";
+ } else {
+  document.getElementById("firebaseStatus").textContent =
+  "Firebase Config বসানো বাকি আছে।";
+ }
+} catch(error) {
+ document.getElementById("firebaseStatus").textContent =
+ "Firebase সংযোগে সমস্যা: " + error.message;
+}
+
+
+// =================================
+// 2. SONG LIST
+// =================================
+
+const songs = [];
+
+const languages = [
+ {
+  code:"bn",
+  name:"বাংলা",
+  categories:[
+   "আধুনিক বাংলা","রবীন্দ্রসংগীত","নজরুলগীতি",
+   "পুরোনো বাংলা","নতুন বাংলা",
+   "লোকগীতি ও বাউল","প্রেমের গান",
+   "বিরহের গান","বাংলা সিনেমার গান","ভক্তিমূলক গান"
+  ]
+ },
+ {
+  code:"hi",
+  name:"হিন্দি",
+  categories:[
+   "আধুনিক হিন্দি","পুরোনো হিন্দি","প্রেমের গান",
+   "বিরহের গান","সিনেমার গান"
+  ]
+ },
+ {
+  code:"ta",
+  name:"তামিল",
+  categories:[
+   "আধুনিক তামিল","পুরোনো তামিল",
+   "প্রেমের গান","সিনেমার গান"
+  ]
+ }
 ];
 
-const audio=document.getElementById("audio");
-const list=document.getElementById("songList");
-const status=document.getElementById("musicStatus");
-const player=document.getElementById("musicPlayer");
-let current=-1;
-let favorites=[];
+// ১০টি বাংলা গান
+for(let i=1;i<=10;i++){
+ songs.push({
+  id:"bn-"+i,
+  name:"বাংলা গান "+i,
+  language:"bn",
+  category:languages[0].categories[(i-1)%10],
+  path:"songs/bn/song"+i+".mp3"
+ });
+}
+
+// ১০টি হিন্দি গান
+for(let i=1;i<=10;i++){
+ songs.push({
+  id:"hi-"+i,
+  name:"হিন্দি গান "+i,
+  language:"hi",
+  category:languages[1].categories[(i-1)%5],
+  path:"songs/hi/song"+i+".mp3"
+ });
+}
+
+// ১০টি তামিল গান
+for(let i=1;i<=10;i++){
+ songs.push({
+  id:"ta-"+i,
+  name:"তামিল গান "+i,
+  language:"ta",
+  category:languages[2].categories[(i-1)%4],
+  path:"songs/ta/song"+i+".mp3"
+ });
+}
+
+
+// =================================
+// 3. MUSIC PLAYER
+// =================================
+
+const audio = document.getElementById("audio");
+const list = document.getElementById("songList");
+const status = document.getElementById("musicStatus");
+const player = document.getElementById("musicPlayer");
+
+let current = -1;
+let favorites = [];
+let filteredSongs = [];
+
+audio.volume = .7;
+
+async function selectSong(i){
+
+ current = i;
+ const song = songs[i];
+
+ audio.pause();
+ audio.removeAttribute("src");
+ audio.load();
+
+ document.getElementById("trackName").textContent = song.name;
+
+ if(!firebaseReady){
+  status.textContent = "আগে Firebase Config বসাও।";
+  return;
+ }
+
+ status.textContent = "☁️ Firebase থেকে গান লোড হচ্ছে...";
+
+ try{
+  const songRef = ref(storage,song.path);
+  const url = await getDownloadURL(songRef);
+
+  if(current !== i) return;
+
+  audio.src = url;
+  await audio.play();
+
+  status.textContent = "🎵 গান চলছে";
+
+ }catch(error){
+
+  status.textContent =
+  "গান পাওয়া যায়নি। Firebase-এ MP3 ফাইল আপলোড পরীক্ষা করো।";
+
+  console.error(error);
+ }
+}
+
+function changeSong(direction){
+
+ if(current < 0){
+  if(songs.length) selectSong(0);
+  return;
+ }
+
+ let next = current + direction;
+
+ if(next >= songs.length) next = 0;
+ if(next < 0) next = songs.length - 1;
+
+ selectSong(next);
+}
+
+document.getElementById("play").onclick = async()=>{
+
+ if(!audio.src){
+  if(current >= 0) await selectSong(current);
+  else status.textContent = "আগে একটি গান নির্বাচন করো।";
+  return;
+ }
+
+ if(audio.paused){
+  try{
+   await audio.play();
+  }catch(error){
+   status.textContent = "গান চালু করা যায়নি।";
+  }
+ }else{
+  audio.pause();
+ }
+};
+
+audio.onplay = ()=>{
+ document.getElementById("play").textContent = "⏸";
+ player.classList.add("playing");
+ status.textContent = "🎵 গান চলছে";
+};
+
+audio.onpause = ()=>{
+ document.getElementById("play").textContent = "▶";
+ player.classList.remove("playing");
+};
+
+audio.onended = ()=>changeSong(1);
+
+document.getElementById("next").onclick = ()=>changeSong(1);
+document.getElementById("prev").onclick = ()=>changeSong(-1);
+
+document.getElementById("volume").oninput = e=>{
+ audio.volume = Number(e.target.value);
+};
+
+
+// =================================
+// 4. SONG FILTER AND CATEGORIES
+// =================================
+
+const language = document.getElementById("language");
+const category = document.getElementById("category");
+const search = document.getElementById("search");
+
+function updateCategories(){
+
+ const lang = language.value;
+ category.innerHTML = '<option value="all">সব বিভাগ</option>';
+
+ let cats = [];
+
+ languages.forEach(l=>{
+  if(lang === "all" || lang === l.code){
+   cats.push(...l.categories);
+  }
+ });
+
+ [...new Set(cats)].forEach(c=>{
+  const option = document.createElement("option");
+  option.value = c;
+  option.textContent = c;
+  category.appendChild(option);
+ });
+
+ renderSongs();
+}
 
 function renderSongs(){
- const cat=document.getElementById("category").value;
- list.innerHTML="";
- songs.forEach((s,i)=>{
-  if(cat!=="all" && s.category!==cat)return;
-  const div=document.createElement("div");
-  div.className="song-item";
-  const name=document.createElement("span");
-  name.textContent="🎵 "+s.name+" · "+s.category;
-  const play=document.createElement("button");
-  play.textContent="Play";
-  play.onclick=()=>selectSong(i);
-  const fav=document.createElement("button");
-  fav.className="secondary";
-  fav.textContent=favorites.includes(i)?"♥":"♡";
-  fav.onclick=()=>{
-   favorites=favorites.includes(i)?
-    favorites.filter(x=>x!==i):[...favorites,i];
-   renderSongs();renderFavorites();
+
+ const lang = language.value;
+ const cat = category.value;
+ const query = search.value.toLowerCase();
+
+ list.innerHTML = "";
+ filteredSongs = [];
+
+ songs.forEach((song,i)=>{
+
+  if(lang !== "all" && song.language !== lang) return;
+  if(cat !== "all" && song.category !== cat) return;
+
+  if(!song.name.toLowerCase().includes(query)) return;
+
+  filteredSongs.push(i);
+
+  const div = document.createElement("div");
+  div.className = "song-item";
+
+  const name = document.createElement("span");
+  name.textContent = "🎵 "+song.name+" · "+song.category;
+
+  const play = document.createElement("button");
+  play.textContent = "Play";
+  play.onclick = ()=>selectSong(i);
+
+  const fav = document.createElement("button");
+  fav.className = "secondary";
+  fav.textContent = favorites.includes(i) ? "♥" : "♡";
+
+  fav.onclick = ()=>{
+   favorites = favorites.includes(i)
+    ? favorites.filter(x=>x!==i)
+    : [...favorites,i];
+
+   renderSongs();
+   renderFavorites();
   };
+
   div.append(name,play,fav);
   list.appendChild(div);
  });
+
+ if(!filteredSongs.length){
+  list.textContent = "এই বিভাগে এখন কোনো গান নেই।";
+ }
 }
+
+language.onchange = updateCategories;
+category.onchange = renderSongs;
+search.oninput = renderSongs;
+
+
+// =================================
+// 5. FAVORITE SONGS
+// =================================
+
 function renderFavorites(){
- const box=document.getElementById("favorites");
- box.innerHTML="";
+
+ const box = document.getElementById("favorites");
+ box.innerHTML = "";
+
  if(!favorites.length){
-  box.textContent="এখনও কোনো গান Favorite করা হয়নি।";
+  box.textContent = "এখনও কোনো গান Favorite করা হয়নি।";
   return;
  }
+
  favorites.forEach(i=>{
-  const b=document.createElement("button");
-  b.className="secondary";
-  b.textContent="▶ "+songs[i].name;
-  b.style.margin="5px";
-  b.onclick=()=>selectSong(i);
+
+  const b = document.createElement("button");
+  b.className = "secondary";
+  b.textContent = "▶ "+songs[i].name;
+  b.style.margin = "5px";
+
+  b.onclick = ()=>selectSong(i);
+
   box.appendChild(b);
  });
 }
-async function selectSong(i){
- current=i;
- audio.pause();
- document.getElementById("trackName").textContent=songs[i].name;
- if(!songs[i].url){
-  audio.removeAttribute("src");
-  audio.load();
-  status.textContent="এই গানের আসল অডিও লিংক এখনও যোগ করা হয়নি।";
-  document.getElementById("play").textContent="▶";
-  player.classList.remove("playing");
-  return;
- }
- audio.src=songs[i].url;
- try{
-  await audio.play();
-  status.textContent="🎵 গান চলছে";
- }catch(e){
-  status.textContent="গান চালু হয়নি। আবার চেষ্টা করো।";
- }
-}
-document.getElementById("play").onclick=async()=>{
- if(!audio.src){
-  status.textContent="আগে একটি গান নির্বাচন করো।";
-  return;
- }
- if(audio.paused){
-  try{await audio.play()}catch(e){}
- }else audio.pause();
-};
-audio.onplay=()=>{
- document.getElementById("play").textContent="⏸";
- player.classList.add("playing");
- status.textContent="🎵 গান চলছে";
-};
-audio.onpause=()=>{
- document.getElementById("play").textContent="▶";
- player.classList.remove("playing");
-};
-audio.onended=()=>changeSong(1);
-function changeSong(d){
- if(current<0){selectSong(0);return}
- let i=(current+d+songs.length)%songs.length;
- selectSong(i);
-}
-document.getElementById("next").onclick=()=>changeSong(1);
-document.getElementById("prev").onclick=()=>changeSong(-1);
-document.getElementById("volume").oninput=e=>{
- audio.volume=Number(e.target.value);
-};
-audio.volume=.7;
-document.getElementById("category").onchange=renderSongs();
 
-// Voice recording
-let recorder=null;
-let chunks=[];
-let stream=null;
-let voiceURL=null;
 
-document.getElementById("record").onclick=async()=>{
+// =================================
+// 6. VOICE RECORDING
+// =================================
+
+let recorder = null;
+let chunks = [];
+let stream = null;
+let voiceURL = null;
+let voiceBlob = null;
+
+const recordButton = document.getElementById("record");
+const stopButton = document.getElementById("stop");
+const recordStatus = document.getElementById("recordStatus");
+
+recordButton.onclick = async()=>{
+
  try{
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-   throw new Error("মাইক্রোফোনের সুবিধা পাওয়া যাচ্ছে না। HTTPS-এ খোলো।");
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+   throw new Error("HTTPS-এ অ্যাপ খুলে আবার চেষ্টা করো।");
   }
-  stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  chunks=[];
-  recorder=new MediaRecorder(stream);
-  recorder.ondataavailable=e=>{
-   if(e.data.size>0)chunks.push(e.data);
+
+  stream = await navigator.mediaDevices.getUserMedia({
+   audio:true
+  });
+
+  chunks = [];
+
+  let mime = "audio/webm";
+
+  if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")){
+   mime = "audio/webm;codecs=opus";
+  }
+
+  recorder = new MediaRecorder(stream,{mimeType:mime});
+
+  recorder.ondataavailable = e=>{
+   if(e.data.size > 0) chunks.push(e.data);
   };
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:recorder.mimeType});
-   if(voiceURL)URL.revokeObjectURL(voiceURL);
-   voiceURL=URL.createObjectURL(blob);
-   document.getElementById("voicePlayback").src=voiceURL;
-   const link=document.getElementById("download");
-   link.href=voiceURL;
-   link.style.display="inline-block";
-   document.getElementById("recordStatus").textContent="রেকর্ডিং সম্পন্ন!";
+
+  recorder.onstop = ()=>{
+
+   voiceBlob = new Blob(chunks,{type:recorder.mimeType});
+
+   if(voiceURL) URL.revokeObjectURL(voiceURL);
+
+   voiceURL = URL.createObjectURL(voiceBlob);
+
+   document.getElementById("voicePlayback").src = voiceURL;
+
+   const link = document.getElementById("download");
+   link.href = voiceURL;
+   link.style.display = "inline-block";
+
+   document.getElementById("share").disabled = false;
+
+   recordStatus.textContent = "রেকর্ডিং সম্পন্ন!";
+
    stream.getTracks().forEach(t=>t.stop());
   };
+
   recorder.start();
-  document.getElementById("record").disabled=true;
-  document.getElementById("stop").disabled=false;
-  document.getElementById("recordStatus").textContent="🔴 রেকর্ডিং চলছে...";
- }catch(e){
-  document.getElementById("recordStatus").textContent=e.message;
+
+  recordButton.disabled = true;
+  stopButton.disabled = false;
+
+  recordStatus.textContent = "🔴 রেকর্ডিং চলছে...";
+
+ }catch(error){
+
+  recordStatus.textContent = error.message;
  }
 };
-document.getElementById("stop").onclick=()=>{
- if(recorder && recorder.state==="recording"){
+
+stopButton.onclick = ()=>{
+
+ if(recorder && recorder.state === "recording"){
   recorder.stop();
-  document.getElementById("record").disabled=false;
-  document.getElementById("stop").disabled=true;
+  recordButton.disabled = false;
+  stopButton.disabled = true;
  }
 };
+
+
+// =================================
+// 7. SHARE RECORDING
+// =================================
+
+document.getElementById("share").onclick = async()=>{
+
+ if(!voiceBlob) return;
+
+ try{
+
+  const file = new File(
+   [voiceBlob],
+   "Magic-Song-Voice.webm",
+   {type:voiceBlob.type}
+  );
+
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({
+    files:[file],
+    title:"MAGIC SONG Voice",
+    text:"আমার রেকর্ড করা গান"
+   });
+  }else{
+   document.getElementById("recordStatus").textContent =
+   "এই ফোনে সরাসরি Share সুবিধা নেই। Download ব্যবহার করো।";
+  }
+
+ }catch(error){
+  if(error.name !== "AbortError"){
+   document.getElementById("recordStatus").textContent =
+   "Share করা যায়নি।";
+  }
+ }
+};
+
+
+// =================================
+// 8. START APP
+// =================================
 
 renderSongs();
 renderFavorites();
+updateCategories();
+
 </script>
 </body>
 </html>
+
 
 
 
